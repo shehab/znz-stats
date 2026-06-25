@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Zanzibar Tourism Arrivals Report 2024-2026</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',sans-serif;background:#f0f4f8;color:#1e293b}
+.header{background:linear-gradient(135deg,#0f4c6b,#1a8a70);color:#fff;padding:48px 24px;text-align:center}
+.header h1{font-size:2.2rem;font-weight:700;margin-bottom:8px}
+.header p{font-size:1rem;opacity:.85}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;padding:32px 24px;max-width:1200px;margin:0 auto}
+.kpi-card{background:#fff;border-radius:12px;padding:24px;text-align:center;border-top:4px solid #1a6b8a;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.kpi-card .label{font-size:.75rem;color:#64748b;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.kpi-card .value{font-size:2rem;font-weight:700;color:#1a6b8a;margin-bottom:4px}
+.kpi-card .sub{font-size:.82rem;color:#16a34a;font-weight:600}
+.section{max-width:1200px;margin:0 auto;padding:0 24px 32px}
+.card{background:#fff;border-radius:12px;padding:28px;box-shadow:0 2px 8px rgba(0,0,0,.08);margin-bottom:24px}
+.card h2{font-size:1.1rem;font-weight:700;color:#0f4c6b;margin-bottom:20px;padding-bottom:10px;border-bottom:2px solid #e2e8f0}
+.chart-wrap{position:relative;height:340px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:680px){.two-col{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th{background:#1a6b8a;color:#fff;padding:10px 14px;text-align:left;font-weight:600}
+tbody tr:nth-child(even){background:#f8fafc}
+td{padding:9px 14px;border-bottom:1px solid #e2e8f0}
+td:first-child{font-weight:600}
+.pos-cell{color:#16a34a;font-weight:600}
+tr.total-row{background:#0f4c6b!important;color:#fff;font-weight:700}
+tr.total-row .pos-cell{color:#6ee7b7}
+.footer{text-align:center;padding:24px;font-size:.78rem;color:#94a3b8;border-top:1px solid #e2e8f0;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>Zanzibar Tourism Arrivals Report</h1>
+  <p>Monthly International Visitor Statistics &mdash; 2024, 2025 &amp; 2026 YTD &nbsp;|&nbsp; Source: OCGS Zanzibar</p>
+</div>
+<div class="kpi-grid">
+  <div class="kpi-card"><div class="label">2024 Full Year</div><div class="value">736,755</div><div class="sub" style="color:#64748b">Total Arrivals</div></div>
+  <div class="kpi-card"><div class="label">2025 Full Year</div><div class="value">917,167</div><div class="sub">+24.5% vs 2024</div></div>
+  <div class="kpi-card"><div class="label">2026 YTD (Jan&ndash;May)</div><div class="value">331,341</div><div class="sub">+8.4% avg YoY</div></div>
+  <div class="kpi-card"><div class="label">2026 Peak Month</div><div class="value">100,216</div><div class="sub">January 2026 &mdash; +19.2% vs Jan 2025</div></div>
+</div>
+<div class="section">
+  <div class="card"><h2>Monthly International Arrivals &mdash; 2024, 2025 &amp; 2026 (Jan&ndash;May)</h2><div class="chart-wrap"><canvas id="mainChart"></canvas></div></div>
+  <div class="two-col">
+    <div class="card"><h2>Year-on-Year Monthly Growth Rate (%)</h2><div class="chart-wrap"><canvas id="growthChart"></canvas></div></div>
+    <div class="card"><h2>Annual Totals Comparison</h2><div class="chart-wrap"><canvas id="annualChart"></canvas></div></div>
+  </div>
+  <div class="card">
+    <h2>Monthly Arrivals Table &mdash; 2024, 2025 &amp; 2026</h2>
+    <table>
+      <thead><tr><th>Month</th><th>2024</th><th>2025</th><th>2024&rarr;2025 YoY</th><th>2026</th><th>2025&rarr;2026 YoY</th></tr></thead>
+      <tbody>
+        <tr><td>January</td><td>73,468</td><td>84,069</td><td class="pos-cell">+14.4%</td><td>100,216</td><td class="pos-cell">+19.2%</td></tr>
+        <tr><td>February</td><td>71,095</td><td>82,750</td><td class="pos-cell">+16.4%</td><td>86,839</td><td class="pos-cell">+4.9%</td></tr>
+        <tr><td>March</td><td>51,873</td><td>60,345</td><td class="pos-cell">+16.3%</td><td>65,581</td><td class="pos-cell">+8.7%</td></tr>
+        <tr><td>April</td><td>28,995</td><td>37,137</td><td class="pos-cell">+28.1%</td><td>38,554</td><td class="pos-cell">+3.8%</td></tr>
+        <tr><td>May</td><td>29,995</td><td>37,038</td><td class="pos-cell">+23.5%</td><td>40,151</td><td class="pos-cell">+8.4%</td></tr>
+        <tr><td>June</td><td>51,559</td><td>67,496</td><td class="pos-cell">+30.9%</td><td>&mdash;</td><td>&mdash;</td></tr>
+        <tr><td>July</td><td>68,223</td><td>98,370</td><td class="pos-cell">+44.2%</td><td>&mdash;</td><td>&mdash;</td></tr>
+        <tr><td>August</td><td>72,296</td><td>105,506</td><td class="pos-cell">+45.9%</td><td>&mdash;</td><td>&mdash;</td></tr>
+        <tr><td>September</td><td>60,731</td><td>84,154</td><td class="pos-cell">+38.6%</td><td>&mdash;</td><td>&mdash;</td></tr>
+        <tr><td>October</td><td>69,860</td><td>86,740</td><td class="pos-cell">+24.2%</td><td>&mdash;</td><td>&mdash;</td></tr>
+        <tr><td>November</td><td>67,049</td><td>72,833</td><td class="pos-cell">+8.6%</td><td>&mdash;</td><td>&mdash;</td></tr>
+        <tr><td>December</td><td>91,611</td><td>100,729</td><td class="pos-cell">+10.0%</td><td>&mdash;</td><td>&mdash;</td></tr>
+        <tr class="total-row"><td>TOTAL</td><td>736,755</td><td>917,167</td><td class="pos-cell">+24.5%</td><td>331,341*</td><td class="pos-cell">+8.4% avg*</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:.75rem;color:#94a3b8;margin-top:10px">* 2026 figures are YTD Jan&ndash;May only</p>
+  </div>
+  <div class="card">
+    <h2>2026 Monthly Detail (Jan&ndash;May) &mdash; European Market Share &amp; Bed Occupancy</h2>
+    <table>
+      <thead><tr><th>Month</th><th>2026 Arrivals</th><th>YoY Change</th><th>European %</th><th>Bed Occupancy %</th></tr></thead>
+      <tbody>
+        <tr><td>January</td><td>100,216</td><td class="pos-cell">+19.2%</td><td>69.5%</td><td>&mdash;</td></tr>
+        <tr><td>February</td><td>86,839</td><td class="pos-cell">+4.9%</td><td>77.4%</td><td>75.1%</td></tr>
+        <tr><td>March</td><td>65,581</td><td class="pos-cell">+8.7%</td><td>75.3%</td><td>50.2%</td></tr>
+        <tr><td>April</td><td>38,554</td><td class="pos-cell">+3.8%</td><td>52.8%</td><td>&mdash;</td></tr>
+        <tr><td>May</td><td>40,151</td><td class="pos-cell">+8.4%</td><td>55.4%</td><td>28.4%</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="footer"><p>Data source: Office of the Chief Government Statistician (OCGS) Zanzibar &mdash; Monthly Tourism Statistical Releases 2024, 2025, 2026 &nbsp;|&nbsp; www.ocgs.go.tz &nbsp;|&nbsp; Report generated 24 June 2026</p></div>
+<script>
+const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const d2024=[73468,71095,51873,28995,29995,51559,68223,72296,60731,69860,67049,91611];
+const d2025=[84069,82750,60345,37137,37038,67496,98370,105506,84154,86740,72833,100729];
+const d2026=[100216,86839,65581,38554,40151,null,null,null,null,null,null,null];
+new Chart(document.getElementById('mainChart'),{type:'line',data:{labels:months,datasets:[{label:'2024',data:d2024,borderColor:'#94a3b8',backgroundColor:'rgba(148,163,184,0.1)',borderWidth:2,pointRadius:4,fill:false,tension:0.4},{label:'2025',data:d2025,borderColor:'#1a6b8a',backgroundColor:'rgba(26,107,138,0.1)',borderWidth:3,pointRadius:5,fill:false,tension:0.4},{label:'2026 (YTD)',data:d2026,borderColor:'#f59e0b',backgroundColor:'rgba(245,158,11,0.15)',borderWidth:3,pointRadius:5,fill:false,tension:0.4,borderDash:[6,3],spanGaps:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top'},tooltip:{callbacks:{label:ctx=>ctx.dataset.label+': '+(ctx.raw?ctx.raw.toLocaleString():'N/A')}}},scales:{y:{beginAtZero:false,ticks:{callback:v=>(v/1000).toFixed(0)+'k'}}}}});
+const g2425=months.map((m,i)=>+((d2025[i]/d2024[i]-1)*100).toFixed(1));
+const g2526=[19.2,4.9,8.7,3.8,8.4,null,null,null,null,null,null,null];
+new Chart(document.getElementById('growthChart'),{type:'bar',data:{labels:months,datasets:[{label:'2024→2025 YoY%',data:g2425,backgroundColor:'rgba(26,107,138,0.75)',borderRadius:4},{label:'2025→2026 YoY%',data:g2526,backgroundColor:'rgba(245,158,11,0.8)',borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top'}},scales:{y:{ticks:{callback:v=>v+'%'}}}}});
+new Chart(document.getElementById('annualChart'),{type:'bar',data:{labels:['2024 (Full Year)','2025 (Full Year)','2026 (Jan-May YTD)'],datasets:[{label:'Total Arrivals',data:[736755,917167,331341],backgroundColor:['rgba(148,163,184,0.8)','rgba(26,107,138,0.85)','rgba(245,158,11,0.8)'],borderRadius:6,borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{ticks:{callback:v=>(v/1000).toFixed(0)+'k'}}}}});
+</script>
+</body>
+</html>
